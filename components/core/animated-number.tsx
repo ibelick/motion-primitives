@@ -16,7 +16,9 @@ export function AnimatedNumber({
   springOptions,
   as = 'span',
 }: AnimatedNumberProps) {
-  const MotionComponent = motion.create(as as keyof JSX.IntrinsicElements);
+  const MotionComponent = motion.create(
+    as as keyof React.JSX.IntrinsicElements
+  );
 
   const spring = useSpring(value, springOptions);
   const display = useTransform(spring, (current) =>
