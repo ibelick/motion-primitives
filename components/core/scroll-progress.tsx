@@ -7,7 +7,7 @@ import { RefObject } from 'react';
 export type ScrollProgressProps = {
   className?: string;
   springOptions?: SpringOptions;
-  containerRef?: RefObject<HTMLDivElement>;
+  containerRef?: RefObject<HTMLDivElement | null>;
 };
 
 const DEFAULT_SPRING_OPTIONS: SpringOptions = {
@@ -22,7 +22,7 @@ export function ScrollProgress({
   containerRef,
 }: ScrollProgressProps) {
   const { scrollYProgress } = useScroll({
-    container: containerRef,
+    container: containerRef as RefObject<HTMLElement> | undefined,
     layoutEffect: Boolean(containerRef?.current),
   });
 

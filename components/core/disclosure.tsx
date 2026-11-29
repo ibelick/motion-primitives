@@ -114,7 +114,7 @@ export function DisclosureTrigger({
   return (
     <>
       {React.Children.map(children, (child) => {
-        return React.isValidElement(child)
+        return React.isValidElement<React.HTMLAttributes<HTMLElement>>(child)
           ? React.cloneElement(child, {
               onClick: toggle,
               role: 'button',
@@ -126,11 +126,8 @@ export function DisclosureTrigger({
                   toggle();
                 }
               },
-              className: cn(
-                className,
-                (child as React.ReactElement).props.className
-              ),
-              ...(child as React.ReactElement).props,
+              className: cn(className, child.props.className),
+              ...child.props,
             })
           : child;
       })}
