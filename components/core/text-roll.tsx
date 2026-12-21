@@ -1,6 +1,7 @@
 'use client';
 import {
   motion,
+  useReducedMotion,
   VariantLabels,
   Target,
   TargetAndTransition,
@@ -25,6 +26,7 @@ export type TextRollProps = {
     };
   };
   onAnimationComplete?: () => void;
+  'aria-live'?: 'off' | 'polite' | 'assertive';
 };
 
 export function TextRoll({
@@ -36,7 +38,9 @@ export function TextRoll({
   transition = { ease: 'easeIn' },
   variants,
   onAnimationComplete,
+  'aria-live': ariaLive = 'off',
 }: TextRollProps) {
+  const shouldReduceMotion = useReducedMotion();
   const defaultVariants = {
     enter: {
       initial: { rotateX: 0 },
@@ -48,19 +52,31 @@ export function TextRoll({
     },
   } as const;
 
-  const letters = children.split('');
+  const letters = Array.from(children);
+
+  if (shouldReduceMotion) {
+    return (
+      <span
+        className={className}
+        aria-live={ariaLive}
+        aria-atomic={ariaLive === 'off' ? undefined : true}
+      >
+        {children}
+      </span>
+    );
+  }
 
   return (
-    <span className={className}>
+    <span key={children} className={className}>
       {letters.map((letter, i) => {
         return (
           <span
             key={i}
-            className='relative inline-block [perspective:10000px] [transform-style:preserve-3d] [width:auto]'
+            className='relative inline-block [width:auto] [perspective:10000px] [transform-style:preserve-3d]'
             aria-hidden='true'
           >
             <motion.span
-              className='absolute inline-block [backface-visibility:hidden] [transform-origin:50%_25%]'
+              className='absolute inline-block [transform-origin:50%_25%] [backface-visibility:hidden]'
               initial={
                 variants?.enter?.initial ?? defaultVariants.enter.initial
               }
@@ -76,7 +92,7 @@ export function TextRoll({
               {letter === ' ' ? '\u00A0' : letter}
             </motion.span>
             <motion.span
-              className='absolute inline-block [backface-visibility:hidden] [transform-origin:50%_100%]'
+              className='absolute inline-block [transform-origin:50%_100%] [backface-visibility:hidden]'
               initial={variants?.exit?.initial ?? defaultVariants.exit.initial}
               animate={variants?.exit?.animate ?? defaultVariants.exit.animate}
               transition={{
@@ -96,7 +112,13 @@ export function TextRoll({
           </span>
         );
       })}
-      <span className='sr-only'>{children}</span>
+      <span
+        className='sr-only'
+        aria-live={ariaLive}
+        aria-atomic={ariaLive === 'off' ? undefined : true}
+      >
+        {children}
+      </span>
     </span>
   );
 }

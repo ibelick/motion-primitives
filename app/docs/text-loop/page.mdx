@@ -7,6 +7,7 @@ export const metadata = {
 import { TextLoopBasic } from './text-loop-basic';
 import { TextLoopCustomVariantsTransition } from './text-loop-custom-variants-transition';
 import { TextLoopOnIndexChange } from './text-loop-on-index';
+import { TextLoopControlled } from './text-loop-controlled';
 import ComponentCodePreview from '@/components/website/component-code-preview';
 
 # Text Loop
@@ -39,6 +40,16 @@ You can use the `onIndexChange` prop to trigger a callback function when the ind
   component={<TextLoopOnIndexChange />}
   filePath='app/docs/text-loop/text-loop-on-index.tsx'
   classNameComponentContainer='min-h-[124px] py-12 px-12 justify-start items-start'
+/>
+
+### Controlled Text Loop
+
+Use the `index` prop to choose which item is shown, for example when a loading state moves through steps. Set `trigger` to `false` to stop the automatic interval and let your own state drive the transition. When `index` is controlled and `trigger` is left on, `onIndexChange` is called with the next index so the parent can update it.
+
+<ComponentCodePreview
+  component={<TextLoopControlled />}
+  filePath='app/docs/text-loop/text-loop-controlled.tsx'
+  classNameComponentContainer='min-h-0 py-12 px-12 justify-start items-start'
 />
 
 ## Installation
@@ -76,13 +87,16 @@ You can use the `onIndexChange` prop to trigger a callback function when the ind
 
 ### Text Loop
 
-| Prop          | Type                         | Default   | Description                                                     |
-| :------------ | :--------------------------- | :-------- | :-------------------------------------------------------------- |
-| children      | React.ReactNode[]            |           | The text content to be animated.                                |
-| className     | string                       |           | Additional CSS classes for styling.                             |
-| interval      | number                       | 2         | Time interval between text changes in seconds.                  |
-| transition    | Transition                   |           | Animation transition settings. Can't be more than the interval. |
-| variants      | Variants                     |           | Custom animation variants.                                      |
-| onIndexChange | (index: number) => void      |           | Callback function that triggers when the index changes.         |
-| trigger       | boolean                      | true      | Whether to trigger the animation.                               |
-| mode          | AnimatePresenceProps['mode'] | popLayout | Mode of for the AnimatePresence component.                      |
+| Prop          | Type                             | Default   | Description                                                     |
+| :------------ | :------------------------------- | :-------- | :-------------------------------------------------------------- |
+| children      | React.ReactNode                  |           | The text content to be animated.                                |
+| className     | string                           |           | Additional CSS classes for styling.                             |
+| interval      | number                           | 2         | Time interval between text changes in seconds.                  |
+| transition    | Transition                       |           | Animation transition settings. Can't be more than the interval. |
+| variants      | Variants                         |           | Custom animation variants.                                      |
+| index         | number                           |           | Controlled index of the item to show.                           |
+| initialIndex  | number                           | 0         | Initial index when the component is uncontrolled.               |
+| onIndexChange | (index: number) => void          |           | Callback function that triggers when the index changes.         |
+| trigger       | boolean                          | true      | Whether to trigger the animation.                               |
+| mode          | AnimatePresenceProps['mode']     | popLayout | Mode of for the AnimatePresence component.                      |
+| aria-live     | 'off' \| 'polite' \| 'assertive' | off       | Announce text changes to assistive technology.                  |

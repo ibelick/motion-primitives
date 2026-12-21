@@ -1273,6 +1273,22 @@ export const examples: ExampleDefinition[] = [
   },
 
   {
+    name: 'text-loop-controlled',
+    path: path.join(
+      __dirname,
+      '../app/docs/text-loop/text-loop-controlled.tsx'
+    ),
+    description: 'Controlled text loop for loading states and step changes.',
+    componentName: 'text-loop',
+    files: [
+      {
+        name: 'text-loop.tsx',
+        path: path.join(__dirname, '../components/core/text-loop.tsx'),
+      },
+    ],
+  },
+
+  {
     name: 'text-morph-button',
     path: path.join(__dirname, '../app/docs/text-morph/text-morph-button.tsx'),
     description: 'Button with morphing text animations on interaction.',
@@ -1334,6 +1350,19 @@ export const examples: ExampleDefinition[] = [
       '../app/docs/text-roll/text-roll-custom-variants.tsx'
     ),
     description: 'Text roll with custom animation variants.',
+    componentName: 'text-roll',
+    files: [
+      {
+        name: 'text-roll.tsx',
+        path: path.join(__dirname, '../components/core/text-roll.tsx'),
+      },
+    ],
+  },
+
+  {
+    name: 'text-roll-dynamic',
+    path: path.join(__dirname, '../app/docs/text-roll/text-roll-dynamic.tsx'),
+    description: 'Text roll that animates again when the text changes.',
     componentName: 'text-roll',
     files: [
       {

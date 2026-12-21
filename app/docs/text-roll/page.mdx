@@ -7,6 +7,7 @@ export const metadata = {
 import { TextRollBasic } from './text-roll-basic';
 import { TextRollCustomVariants } from './text-roll-custom-variants';
 import { TextRollCustomTransitionDelay } from './text-roll-custom-transition-delay';
+import { TextRollDynamic } from './text-roll-dynamic';
 import ComponentCodePreview from '@/components/website/component-code-preview';
 import CodeBlock from '@/components/website/code-block';
 
@@ -41,6 +42,16 @@ A text roll component that rotates each character, fully customizable for nice t
   filePath='app/docs/text-roll/text-roll-custom-transition-delay.tsx'
   classNameComponentContainer='px-4'
   hasReTrigger
+/>
+
+### Dynamic Text Roll
+
+Pass a new string as `children` and the roll animation runs again for the new text. This works well for loading states that move through steps.
+
+<ComponentCodePreview
+  component={<TextRollDynamic />}
+  filePath='app/docs/text-roll/text-roll-dynamic.tsx'
+  classNameComponentContainer='px-4'
 />
 
 ## Installation
@@ -78,13 +89,14 @@ A text roll component that rotates each character, fully customizable for nice t
 
 ### Text Roll
 
-| Prop                | Type                  | Default               | Description                                                   |
-| :------------------ | :-------------------- | :-------------------- | :------------------------------------------------------------ |
-| children            | React.ReactNode       | -                     | The text to roll.                                             |
-| className           | string                | -                     | The class name to apply to the component.                     |
-| duration            | number                | 0.5                   | The duration of the animation.                                |
-| getEnterDelay       | (i: number) => number | (i) => i \* 0.1       | The delay of the animation for each character.                |
-| getExitDelay        | (i: number) => number | (i) => i \* 0.1 + 0.2 | The delay of the animation for each character.                |
-| transition          | Transition            | `{ ease: 'easeIn' }`  | The transition of the animation.                              |
-| variants            | Object                | -                     | The variants of the animation.                                |
-| onAnimationComplete | () => void            | -                     | The callback function to call when the animation is complete. |
+| Prop                | Type                             | Default               | Description                                                   |
+| :------------------ | :------------------------------- | :-------------------- | :------------------------------------------------------------ |
+| children            | string                           | -                     | The text to roll. Changing it runs the animation again.       |
+| className           | string                           | -                     | The class name to apply to the component.                     |
+| duration            | number                           | 0.5                   | The duration of the animation.                                |
+| getEnterDelay       | (i: number) => number            | (i) => i \* 0.1       | The delay of the animation for each character.                |
+| getExitDelay        | (i: number) => number            | (i) => i \* 0.1 + 0.2 | The delay of the animation for each character.                |
+| transition          | Transition                       | `{ ease: 'easeIn' }`  | The transition of the animation.                              |
+| variants            | Object                           | -                     | The variants of the animation.                                |
+| onAnimationComplete | () => void                       | -                     | The callback function to call when the animation is complete. |
+| aria-live           | 'off' \| 'polite' \| 'assertive' | off                   | Announce text changes to assistive technology.                |
